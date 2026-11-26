@@ -9,7 +9,7 @@ test('review: notes and files', () => {
       { path: 'app/New.alder', action: 'created', before: null, after: 'module New\n' },
       { path: 'app/Old.alder', action: 'removed', before: 'module Old\n', after: null },
     ],
-    holes: [{ name: 'delete', type: 'Task Nav', module: 'Posts.Index', decl: 'update', arm: 'Delete', file: 'app/Posts/Index.alder', line: 1, col: 1 },
+    holes: [{ name: 'delete', type: 'Task Nav', module: 'Posts.Index', decl: 'post', arm: 'Delete', file: 'app/Posts/Index.alder', line: 1, col: 1 },
       { name: 'x', type: 'Int', module: 'A', decl: 'view', file: 'app/A.alder', line: 1, col: 1 }],
     imports: ['Post'],
     migration: ['add column note'],
@@ -17,7 +17,7 @@ test('review: notes and files', () => {
     error: '',
   });
   assert.equal(m.canApply, true);
-  assert.deepEqual(m.notes, ['? delete : Task Nav  (Posts.Index.update.Delete)', '? x : Int  (A.view)', 'import Post', 'migration: add column note']);
+  assert.deepEqual(m.notes, ['? delete : Task Nav  (Posts.Index.post.Delete)', '? x : Int  (A.view)', 'import Post', 'migration: add column note']);
   assert.deepEqual(m.files.map(f => [f.mark, f.path, f.before, f.after]), [
     ['~', 'app/Posts/Index.alder', 'a\nb\n', 'a\nB\n'],
     ['+', 'app/New.alder', '', 'module New\n'],

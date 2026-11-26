@@ -100,11 +100,11 @@ test('every method is a method', async () => {
 });
 
 test('a qualified declaration name splits into route and member', async () => {
-  const sig = 'Toggle.update : Toggle.Params -> Session -> Task Response';
+  const sig = 'Toggle.post : Toggle.Params -> Session -> Task Response';
   assert.deepEqual((await scopesOf(sig)).slice(0, 3), [
     ['Toggle', 'entity.name.namespace.route.alder'],
     ['.', 'punctuation.accessor.alder'],
-    ['update', 'entity.name.function.alder'],
+    ['post', 'entity.name.function.alder'],
   ]);
   const def = await scopesOf('Row.view t session =');
   assert.equal(def[0][1], 'entity.name.namespace.route.alder');
