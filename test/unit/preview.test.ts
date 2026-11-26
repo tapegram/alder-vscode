@@ -6,7 +6,7 @@ test('preview: files, rule, diff and holes', () => {
   const lines = render({
     files: [{ path: 'app/Posts/Index.alder', action: 'edited', added: 3, removed: 1 }, { path: 'app/New.alder', action: 'created', added: 9, removed: 0 }],
     diff: '--- a/app/Posts/Index.alder\n+++ b/app/Posts/Index.alder\n@@ -1 +1 @@\n-x\n+y\n',
-    holes: [{ name: 'delete', type: 'Task Nav', module: 'Posts.Index', decl: 'post', file: 'app/Posts/Index.alder', line: 3, col: 5 }],
+    holes: [{ name: 'delete', type: 'Task Nav', module: 'Posts.Index', decl: 'update', file: 'app/Posts/Index.alder', line: 3, col: 5 }],
   });
   assert.equal(RULE, '─'.repeat(40));
   assert.deepEqual(lines, [
